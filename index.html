@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Учебный фан-сайт Айкоркем о мире фильма Аватар и планете Пандора."
+    />
+    <meta name="theme-color" content="#071A24" />
+
+    <title>Пандора глазами Айкоркем</title>
+
+    <!-- Подключение Google Fonts с поддержкой кириллицы -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=BBH+Bogle&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* 1. Основная цветовая палитра */
+      :root {
+        --bg: #04030f;
+        --card: #123342;
+        --text: #88a09e;
+        --muted: #b8d0d5;
+        --accent: #67e8d4;
+
+        --header-bg: rgba(7, 26, 36, 0.96);
+        --border: rgba(103, 232, 212, 0.22);
+        --shadow: rgba(0, 0, 0, 0.25);
+        --button-text: #071a24;
+      }
+
+      /* 2. Цвета светлой темы */
+      body.light-theme {
+        --bg: #eaf5f2;
+        --card: #ffffff;
+        --text: #15323b;
+        --muted: #49636b;
+        --accent: #087f78;
+
+        --header-bg: rgba(234, 245, 242, 0.97);
+        --border: rgba(8, 127, 120, 0.25);
+        --shadow: rgba(20, 50, 59, 0.12);
+        --button-text: #ffffff;
+      }
+
+      /* 3. Общие настройки */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 100px;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'BBH Bogle', sans-serif;
+
+        line-height: 1.7;
+        transition: background-color 0.25s, color 0.25s;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: 'Oswald', sans-serif;
+        font-weight: 500;
+        line-height: 1.2;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      /* Видимый фокус для клавиатурной навигации */
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 5px;
+      }
+
+      /* 4. Фиксированная шапка */
+      .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        background: var(--header-bg);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .header-inner {
+        max-width: 1200px;
+        min-height: 76px;
+        margin: auto;
+        padding: 12px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .logo {
+        color: var(--accent);
+        font-family: 'Oswald', sans-serif;
+        font-size: 23px;
+        font-weight: 600;
+        text-decoration: none;
+        letter-spacing: 1px;
+      }
+
+      .navigation {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .navigation a {
+        text-decoration: none;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 700;
+        transition: color 0.2s;
+      }
+
+      .navigation a:hover {
+        color: var(--accent);
+      }
+
+      .theme-button {
+        padding: 9px 14px;
+        background: var(--card);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+
+      .theme-button:hover {
+        border-color: var(--accent);
+      }
+
+      /* 5. Основной контейнер */
+      main {
+        padding-top: 76px;
+      }
+
+      section {
+        scroll-margin-top: 100px;
+      }
+
+      .container {
+        width: min(1100px, calc(100% - 40px));
+        margin: auto;
+      }
+
+      /* 6. Главный экран */
+      .hero {
+        min-height: 620px;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(
+            90deg,
+            rgba(7, 26, 36, 0.96),
+            rgba(7, 26, 36, 0.7)
+          ),
+          url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=1600&q=85')
+            center/cover no-repeat;
+      }
+
+      .light-theme .hero {
+        background: linear-gradient(
+            90deg,
+            rgba(234, 245, 242, 0.94),
+            rgba(234, 245, 242, 0.65)
+          ),
+          url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=1600&q=85')
+            center/cover no-repeat;
+      }
+
+      .hero-content {
+        max-width: 720px;
+        padding: 100px 0;
+        position: relative;
+        z-index: 1;
+      }
+
+      .eyebrow {
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 4px;
+        font-size: 12px;
+        font-weight: 800;
+        margin-bottom: 20px;
+      }
+
+      .hero h1 {
+        font-size: clamp(42px, 7vw, 76px);
+        margin-bottom: 24px;
+        max-width: 700px;
+      }
+
+      .hero p {
+        color: var(--muted);
+        font-size: 18px;
+        max-width: 620px;
+        margin-bottom: 32px;
+      }
+
+      /* 7. Кнопки */
+      .primary-button {
+        display: inline-block;
+        background: var(--accent);
+        color: var(--button-text);
+        padding: 14px 28px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 800;
+        border: none;
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+
+      .primary-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 25px var(--shadow);
+      }
+
+      /* 8. Общие стили разделов */
+      .content-section {
+        padding: 95px 0;
+      }
+
+      .section-label {
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+
+      .section-title {
+        font-size: clamp(32px, 5vw, 48px);
+        margin-bottom: 22px;
+      }
+
+      .section-description {
+        max-width: 760px;
+        color: var(--muted);
+        font-size: 17px;
+      }
+
+      /* 9. Раздел о Пандоре */
+      .pandora-section {
+        background: var(--bg);
+      }
+
+      .pandora-content {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        align-items: center;
+        gap: 55px;
+      }
+
+      .pandora-visual {
+        min-height: 300px;
+        border-radius: 18px;
+        border: 1px solid var(--border);
+        background: linear-gradient(rgba(7, 26, 36, 0.1), rgba(7, 26, 36, 0.5)),
+          url('https://images.unsplash.com/photo-1511497584788-876760111969?w=1000&q=85')
+            center/cover;
+        box-shadow: 0 15px 40px var(--shadow);
+      }
+
+      .fact {
+        margin-top: 28px;
+        padding: 20px;
+        background: var(--card);
+        border-left: 3px solid var(--accent);
+        border-radius: 0 12px 12px 0;
+        color: var(--muted);
+      }
+
+      /* 10. Карточки персонажей */
+      .characters-section {
+        background: var(--card);
+      }
+
+      .character-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin-top: 42px;
+      }
+
+      .character-card {
+        padding: 30px;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        background: var(--bg);
+        transition: transform 0.2s, border-color 0.2s;
+      }
+
+      .character-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--accent);
+      }
+
+      .character-number {
+        color: var(--accent);
+        font-family: 'Oswald', sans-serif;
+        font-size: 36px;
+        margin-bottom: 16px;
+      }
+
+      .character-card h3 {
+        font-size: 25px;
+        margin-bottom: 14px;
+      }
+
+      .character-card p {
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      /* 11. Фотографии природы */
+      .gallery-section {
+        background: var(--bg);
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        margin-top: 42px;
+      }
+
+      .gallery-card {
+        overflow: hidden;
+        border-radius: 16px;
+        background: var(--card);
+        border: 1px solid var(--border);
+      }
+
+      .gallery-card img {
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+        transition: transform 0.35s;
+      }
+
+      .gallery-card:hover img {
+        transform: scale(1.04);
+      }
+
+      .gallery-info {
+        padding: 20px;
+      }
+
+      .gallery-info h3 {
+        font-size: 21px;
+        margin-bottom: 8px;
+      }
+
+      .gallery-info p {
+        color: var(--muted);
+        font-size: 14px;
+        margin-bottom: 12px;
+      }
+
+      .source-link {
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 800;
+        text-decoration: none;
+      }
+
+      .source-link:hover {
+        text-decoration: underline;
+      }
+
+      /* 12. Заключительный раздел */
+      .final-section {
+        padding: 100px 0;
+        background: var(--card);
+        text-align: center;
+      }
+
+      .final-section .section-title {
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .final-section .section-description {
+        margin: auto;
+      }
+
+      .final-mark {
+        display: block;
+        color: var(--accent);
+        font-size: 38px;
+        margin-bottom: 20px;
+      }
+
+      /* 13. Подвал */
+      footer {
+        padding: 30px 20px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+        border-top: 1px solid var(--border);
+      }
+
+      /* 14. Кнопка возврата наверх */
+      .back-to-top {
+        position: fixed;
+        right: 25px;
+        bottom: 25px;
+        width: 52px;
+        height: 52px;
+        border: none;
+        border-radius: 50%;
+        background: var(--accent);
+        color: var(--button-text);
+        font-size: 25px;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow: 0 5px 20px var(--shadow);
+        z-index: 900;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px);
+        transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+      }
+
+      .back-to-top.visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      /* 15. Адаптация под планшеты и телефоны */
+      @media (max-width: 850px) {
+        .header-inner {
+          justify-content: center;
+        }
+
+        .navigation {
+          order: 3;
+          width: 100%;
+          gap: 14px;
+        }
+
+        .pandora-content {
+          grid-template-columns: 1fr;
+        }
+
+        .character-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .gallery-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        main {
+          padding-top: 125px;
+        }
+
+        section {
+          scroll-margin-top: 145px;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .header-inner {
+          padding: 10px 12px;
+          gap: 10px;
+        }
+
+        .logo {
+          font-size: 20px;
+        }
+
+        .navigation {
+          gap: 9px 15px;
+        }
+
+        .navigation a {
+          font-size: 12px;
+        }
+
+        .theme-button {
+          padding: 7px 10px;
+          font-size: 12px;
+        }
+
+        main {
+          padding-top: 135px;
+        }
+
+        section {
+          scroll-margin-top: 155px;
+        }
+
+        .container {
+          width: min(100% - 30px, 1100px);
+        }
+
+        .hero {
+          min-height: 530px;
+        }
+
+        .hero-content {
+          padding: 70px 0;
+        }
+
+        .hero p {
+          font-size: 16px;
+        }
+
+        .content-section {
+          padding: 70px 0;
+        }
+
+        .character-grid,
+        .gallery-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .character-card {
+          padding: 24px;
+        }
+
+        .gallery-card img {
+          height: 230px;
+        }
+
+        .back-to-top {
+          right: 15px;
+          bottom: 15px;
+        }
+      }
+
+      /* 16. Уважение к настройке уменьшения анимации */
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ШАПКА САЙТА -->
+    <header class="header" id="top">
+      <div class="header-inner">
+        <a href="#top" class="logo">PANDORA / АЙКОРКЕМ</a>
+
+        <nav class="navigation" aria-label="Главное меню">
+          <a href="#about">О Пандоре</a>
+          <a href="#characters">Персонажи</a>
+          <a href="#gallery">Природа</a>
+          <a href="#ending">Итог</a>
+        </nav>
+
+        <button
+          class="theme-button"
+          id="themeToggle"
+          type="button"
+          aria-pressed="false"
+        >
+          ☀ Светлая тема
+        </button>
+      </div>
+    </header>
+
+    <!-- ОСНОВНОЕ СОДЕРЖИМОЕ -->
+    <main>
+      <!-- БЛОК 1: ГЛАВНЫЙ ЭКРАН -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container">
+          <div class="hero-content">
+            <p class="eyebrow">Добро пожаловать на Пандору</p>
+
+            <h1 id="hero-title">Что скрывается в лесах Пандоры?</h1>
+
+            <p>
+              Светящиеся растения, огромные деревья и летающие горы — здесь
+              хочется рассмотреть каждую деталь. Этот сайт поможет познакомиться
+              с миром «Аватара».
+            </p>
+
+            <a href="#about" class="primary-button"> Начать знакомство </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- БЛОК 2: ОПИСАНИЕ ПАНДОРЫ -->
+      <section class="content-section pandora-section" id="about">
+        <div class="container pandora-content">
+          <div>
+            <p class="section-label">01 / Мир фильма</p>
+
+            <h2 class="section-title">Пандора — больше, чем красивый фон</h2>
+
+            <p class="section-description">
+              Пандора — вымышленный спутник газового гиганта. Её природа играет
+              важную роль в истории: лес становится домом, который герои
+              стараются защитить.
+            </p>
+
+            <div class="fact">
+              Пандора — это фантастический мир, в котором природа, живые
+              существа и культура на'ви тесно связаны друг с другом.
+            </div>
+          </div>
+
+          <div
+            class="pandora-visual"
+            role="img"
+            aria-label="Густой зелёный лес с высокими деревьями"
+          ></div>
+        </div>
+      </section>
+
+      <!-- БЛОК 3: ПЕРСОНАЖИ -->
+      <section class="content-section characters-section" id="characters">
+        <div class="container">
+          <p class="section-label">02 / Главные герои</p>
+
+          <h2 class="section-title">Кто помогает нам понять этот мир?</h2>
+
+          <p class="section-description">
+            История Пандоры раскрывается через разных персонажей. У каждого из
+            них свой взгляд на этот удивительный мир.
+          </p>
+
+          <div class="character-grid">
+
+          <article class="character-card" onclick="openCharacter('jake')">
+            <div class="character-number">01</div>
+            <h3>Джейк Салли</h3>
+            <p>Бывший морской пехотинец, который знакомится с миром Пандоры.</p>
+            <span class="source-link">Подробнее →</span>
+          </article>
+        
+          <article class="character-card" onclick="openCharacter('neytiri')">
+            <div class="character-number">02</div>
+            <h3>Нейтири</h3>
+            <p>Воительница народа на'ви, которая помогает Джейку понять Пандору.</p>
+            <span class="source-link">Подробнее →</span>
+          </article>
+        
+          <article class="character-card" onclick="openCharacter('grace')">
+            <div class="character-number">03</div>
+            <h3>Грейс Огустин</h3>
+            <p>Учёная, изучающая природу и жизнь на Пандоре.</p>
+            <span class="source-link">Подробнее →</span>
+          </article>
+        
+        </div>
+        
+
+<!-- ВСПЛЫВАЮЩЕЕ ОКНО ПЕРСОНАЖА -->
+<div class="modal-overlay" id="characterModal"
+onclick="closeOutside(event)">
+
+<div class="modal-window">
+
+<button class="modal-close"
+       onclick="closeModal()"
+       aria-label="Закрыть окно">
+ ×
+</button>
+
+<img id="modalImage" src="" alt="">
+
+<div class="modal-content">
+ <p class="section-label">ПЕРСОНАЖ АВАТАРА</p>
+ <h2 id="modalName"></h2>
+ <p id="modalDescription"></p>
+</div>
+
+</div>
+</div>
+
+
+
+
+      <!-- БЛОК 4: ФОТОГАЛЕРЕЯ -->
+      <section class="content-section gallery-section" id="gallery">
+        <div class="container">
+          <p class="section-label">03 / Вдохновение природой</p>
+
+          <h2 class="section-title">
+            Три земных пейзажа, которые напоминают Пандору
+          </h2>
+
+          <p class="section-description">
+            Эти фотографии сделаны на Земле. Туманный лес, водопад и густая
+            зелень помогают представить атмосферу фантастического мира. Это
+            фотографии природы, а не кадры из фильма.
+          </p>
+
+          <div class="gallery-grid">
+            <!-- ФОТОГРАФИЯ 1: ЛЕС -->
+            <article class="gallery-card">
+              <img
+                src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=1000&q=85"
+                alt="Тёмный густой лес, в котором солнечный свет проходит сквозь туман между деревьями"
+                loading="lazy"
+              />
+
+              <div class="gallery-info">
+                <h3>Туманный лес</h3>
+                <p>
+                  Атмосфера таинственного леса, где за каждым деревом может
+                  скрываться что-то необычное.
+                </p>
+                <a
+                  class="source-link"
+                  href="https://unsplash.com/s/photos/forest-fog"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Источник фотографии — Unsplash
+                </a>
+              </div>
+            </article>
+
+            <!-- ФОТОГРАФИЯ 2: ВОДОПАД -->
+            <article class="gallery-card">
+              <img
+                src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=1000&q=85"
+                alt="Высокий водопад, падающий с зелёного скалистого уступа в природный водоём"
+                loading="lazy"
+              />
+
+              <div class="gallery-info">
+                <h3>Сила водопада</h3>
+                <p>
+                  Вода и скалы напоминают о разнообразии природных ландшафтов.
+                </p>
+                <a
+                  class="source-link"
+                  href="https://unsplash.com/photos/a-waterfall-with-a-large-amount-of-water-coming-out-of-it-G5m2WHalihU"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Источник фотографии — Unsplash
+                </a>
+              </div>
+            </article>
+
+            <!-- ФОТОГРАФИЯ 3: ТРОПИЧЕСКАЯ ЗЕЛЕНЬ -->
+            <article class="gallery-card">
+              <img
+                src="https://images.unsplash.com/photo-1511497584788-876760111969?w=1000&q=85"
+                alt="Густая тропическая растительность с множеством зелёных листьев и высокими деревьями"
+                loading="lazy"
+              />
+
+              <div class="gallery-info">
+                <h3>Мир зелени</h3>
+                <p>
+                  Многообразие листьев и растений помогает представить богатую
+                  природу Пандоры.
+                </p>
+                <a
+                  class="source-link"
+                  href="https://unsplash.com/photos/dense-palm-fronds-in-tropical-forest-O07o2Cd_vX0"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Источник фотографии — Unsplash
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- БЛОК 5: ЗАКЛЮЧЕНИЕ -->
+      <section class="final-section" id="ending">
+        <div class="container">
+          <span class="final-mark">✦</span>
+
+          <p class="section-label">04 / Главная мысль</p>
+
+          <h2 class="section-title">Что остаётся после финальных титров?</h2>
+
+          <p class="section-description">
+            «Аватар» предлагает подумать о том, как мы относимся к чужому дому и
+            природе. Технологии дают людям возможности, но сами по себе не учат
+            ответственности.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer>
+      <p>
+        Учебный фан-сайт Айкоркем. Неофициальный проект по мотивам «Аватара».
+      </p>
+      <p>© 2026 Pandora глазами Айкоркем</p>
+    </footer>
+
+    <!-- КНОПКА ВОЗВРАТА НАВЕРХ -->
+    <button
+      class="back-to-top"
+      id="backToTop"
+      type="button"
+      aria-label="Вернуться наверх"
+      title="Наверх"
+    >
+      ↑
+    </button>
+
+    <script>
+      // 1. Находим интерактивные элементы страницы
+      const themeToggle = document.getElementById('themeToggle');
+      const backToTop = document.getElementById('backToTop');
+
+      // 2. Проверяем сохранённую тему
+      let savedTheme = null;
+
+      try {
+        savedTheme = localStorage.getItem('pandora-theme');
+      } catch (error) {
+        console.warn('Не удалось прочитать сохранённую тему.');
+      }
+
+      // 3. Функция установки темы
+      function setTheme(theme) {
+        const isLight = theme === 'light';
+
+        document.body.classList.toggle('light-theme', isLight);
+
+        themeToggle.textContent = isLight ? '☾ Тёмная тема' : '☀ Светлая тема';
+
+        themeToggle.setAttribute('aria-pressed', String(isLight));
+
+        document.querySelector('meta[name="theme-color"]').content = isLight
+          ? '#EAF5F2'
+          : '#071A24';
+      }
+
+      // При первом посещении включается тёмная тема
+      setTheme(savedTheme === 'light' ? 'light' : 'dark');
+
+      // 4. Переключение светлой и тёмной темы
+      themeToggle.addEventListener('click', function () {
+        const isCurrentlyLight =
+          document.body.classList.contains('light-theme');
+
+        const newTheme = isCurrentlyLight ? 'dark' : 'light';
+
+        setTheme(newTheme);
+
+        try {
+          localStorage.setItem('pandora-theme', newTheme);
+        } catch (error) {
+          console.warn('Не удалось сохранить тему.');
+        }
+      });
+
+      // 5. Показываем кнопку «Наверх» после прокрутки
+      window.addEventListener(
+        'scroll',
+        function () {
+          if (window.scrollY > 350) {
+            backToTop.classList.add('visible');
+          } else {
+            backToTop.classList.remove('visible');
+          }
+        },
+        { passive: true }
+      );
+
+      // 6. Возвращаемся в начало страницы
+      backToTop.addEventListener('click', function () {
+        const reduceMotion = window.matchMedia(
+          '(prefers-reduced-motion: reduce)'
+        ).matches;
+
+        window.scrollTo({
+          top: 0,
+          behavior: reduceMotion ? 'auto' : 'smooth',
+        });
+      });
+    </script>
+  </body>
+</html>
+ <div class=""></div>
